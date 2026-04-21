@@ -1,0 +1,120 @@
+"""
+GeM Procurement System - AI Service
+Production-grade LLM orchestration with Groq (primary) and Ollama (fallback).
+
+Features:
+- Multi-key rotation with automatic failover
+- Rate limit detection and per-key cooldown
+- Round-robin load balancing across API keys
+- Automatic Groq → Ollama failover
+- Response parsing with JSON extraction
+- Health monitoring and key status tracking
+"""
+
+import json
+import time
+import asyncio
+from typing import Any
+from dataclasses import dataclass, field
+
+import httpx
+from loguru import logger
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
+from config import get_settings
+
+settings = get_settings()
+
+# Global LLM settings override from frontend
+GLOBAL_LLM_OVERRIDE = {
+    "engine": "groq",  # 'groq', 'ollama', 'custom'
+    "custom_api_url": None,
+    "custom_api_key": None,
+    "custom_model": None
+}
+
+def set_llm_override(new_settings: dict):
+    global GLOBAL_LLM_OVERRIDE
+    GLOBAL_LLM_OVERRIDE.update(new_settings)
+    logger.info(f"AI Service configuration updated to use {GLOBAL_LLM_OVERRIDE['engine']}")
+
+def get_llm_override() -> dict:
+    return GLOBAL_LLM_OVERRIDE
+
+
+# ============================================
+# API Key Manager with Rotation & Cooldown
+# ============================================
+
+@dataclass
+class APIKeyState:
+    """Tracks the health and usage of a single API key."""
+    key: str
+    label: str
+    total_requests: int = 0
+    total_errors: int = 0
+    rate_limited_until: float = 0.0  # Unix timestamp
+    consecutive_failures: int = 0
+    last_used: float = 0.0
+    is_disabled: bool = False
+
+    @property
+    def is_available(self) -> bool:
+        """Check if this key is currently usable."""
+        if self.is_disabled:
+            return False
+        if self.consecutive_failures >= 10:
+            return False
+        if time.time() < self.rate_limited_until:
+            return False
+        return True
+
+    def record_success(self):
+        """Mark a successful request."""
+        self.total_requests += 1
+        self.consecutive_failures = 0
+        self.last_used = time.time()
+
+    def record_rate_limit(self, cooldown_seconds: float = 60.0):
+        """Mark a rate limit hit — put key on cooldown."""
+        self.total_errors += 1
+        self.rate_limited_until = time.time() + cooldown_seconds
+        logger.warning(
+            f"Key [{self.label}] rate-limited. Cooling down for {cooldown_seconds}s"
+        )
+
+    def record_failure(self):
+        """Mark a generic failure."""
+        self.total_errors += 1
+        self.consecutive_failures += 1
+        if self.consecutive_failures >= 10:
+            logger.error(f"Key [{self.label}] disabled after 10 consecutive failures")
+
+
+class APIKeyManager:
+    """
+    Manages multiple API keys with round-robin rotation and automatic failover.
+    
+    - Rotates keys on each request
+    - Detects rate limits (HTTP 429) and puts keys on cooldown
+    - Skips disabled or cooling-down keys
+    - Reports key health status
+    """
+
+    def __init__(self, keys: list[dict[str, str]]):
+        self._keys: list[APIKeyState] = [
+            APIKeyState(key=k["key"], label=k["label"]) for k in keys
+        ]
+        self._current_index = 0
+        self._lock = asyncio.Lock()
+
+    @property
+    def total_keys(self) -> int:
+        return len(self._keys)
+
+    @property
+    def available_keys(self) -> int:
+        return sum(1 for k in self._keys if k.is_available)
+
+    def get_next_key(self) -> APIKeyState | None:
+        """Get the next available API key using round-robin."""

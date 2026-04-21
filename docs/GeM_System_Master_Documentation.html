@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeM AI Procurement System - Master Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-color: #334155;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: var(--sidebar-width);
+            background-color: rgba(30, 41, 59, 0.95);
+            border-right: 1px solid var(--border-color);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        nav h2 {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--text-primary);
+            background-color: var(--surface-hover);
+            padding-left: 1rem;
+        }
+
+        /* Main Content */
+        main {
+            margin-left: var(--sidebar-width);
+            padding: 3rem 4rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--accent-primary);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        pre {
+            background-color: #020617;
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #bae6fd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--surface-hover);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.critical { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+        .badge.high { background-color: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+        .badge.success { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+        
+        .diagram {
+            background-color: #020617;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            font-family: 'Fira Code', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            color: #60a5fa;
+            line-height: 1.2;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>GeM AI Platform Docs</h2>
+        <ul>
+            <li><a href="#overview">1. Project Overview</a></li>
+            <li><a href="#tech-stack">2. Tech Stack</a></li>
+            <li><a href="#ui-ux">3. UI/UX Breakdown</a></li>
+            <li><a href="#features">4. Features (Micro-Level)</a></li>
+            <li><a href="#workflows">5. Workflows & Logic Flow</a></li>
+            <li><a href="#components">6. Components & Modules</a></li>
+            <li><a href="#file-structure">7. File Structure Explanation</a></li>
+            <li><a href="#security">8. Security</a></li>
+            <li><a href="#ai-automation">9. AI & Automation</a></li>
+            <li><a href="#data-handling">10. Data Handling</a></li>
+            <li><a href="#performance">11. Performance Optimization</a></li>
+            <li><a href="#issues">12. Issues & Limitations</a></li>
+            <li><a href="#future">13. Future Improvements</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="header">
+            <h1>GeM AI Procurement System</h1>
+            <p style="font-size: 1.25rem; color: #bae6fd;">Master System Documentation & Architecture Guide</p>
+        </div>
+
+        <!-- 1. PROJECT OVERVIEW -->
+        <section id="overview">
+            <h2>1. Project Overview</h2>
+            <p>The GeM AI Procurement System is a highly secure, enterprise-grade platform built specifically for government procurement officers. It modernizes the traditional government procurement lifecycle by integrating advanced Artificial Intelligence, immutable auditing, and multi-channel accessibility.</p>
+            
+            <div class="card">
+                <h3>Core Problem Solved</h3>
+                <p>Traditional government procurement on portals like the Government e-Marketplace (GeM) is heavily manual. Officers spend hours drafting specifications, validating vendor credentials across disparate portals (GST, MSME), evaluating complex bids, and monitoring for cartel behavior. The process is prone to human error, slow turnaround times, and vulnerabilities to coordinated fraud.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Target Users</h3>
+                <ul>
+                    <li><strong>Procurement Officers:</strong> The primary users who draft tenders, invite bids, and act as buyers.</li>
+                    <li><strong>Approving Authorities:</strong> Senior officials who require a summarized, risk-scored view to grant financial concurrence.</li>
+                    <li><strong>Auditors (CAG/Internal):</strong> Personnel who review the process retroactively for adherence to GFR 2017 and CVC guidelines.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Purpose of the Application</h3>
+                <p>To reduce procurement cycle time from weeks to minutes, eliminate vendor fraud through AI-driven background checks, and enforce absolute transparency via a blockchain-lite append-only audit trail. The system ensures every action is heavily scrutinized by an 8-Agent AI framework.</p>
+            </div>
+        </section>
+
+        <!-- 2. TECH STACK -->
+        <section id="tech-stack">
+            <h2>2. Tech Stack (Detailed)</h2>
+            <p>The system utilizes a modern, decoupled architecture designed for high availability, security, and intensive AI processing.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Frontend Technologies</h3>
+                    <ul>
+                        <li><strong>Framework:</strong> Next.js 14 (App Router)</li>
+                        <li><strong>Language:</strong> TypeScript (Strict mode enabled)</li>
+                        <li><strong>Styling:</strong> Tailwind CSS v3</li>
+                        <li><strong>UI Paradigms:</strong> Glassmorphism, Dark Mode native, Framer Motion for micro-animations</li>
+                        <li><strong>State Management:</strong> React Context API / Zustand (for global drag-drop states)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Backend Technologies</h3>
+                    <ul>
+                        <li><strong>Framework:</strong> FastAPI (Python 3.12+)</li>
+                        <li><strong>Server:</strong> Uvicorn / Gunicorn for asynchronous request handling</li>
+                        <li><strong>Data Validation:</strong> Pydantic v2</li>
+                        <li><strong>ORM:</strong> SQLAlchemy 2.0 (Async enabled)</li>
+                        <li><strong>Environment Management:</strong> python-dotenv</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Database & Caching</h3>
+                    <ul>
+                        <li><strong>Primary Database:</strong> PostgreSQL 16 (Relational schemas, JSONB for unstructured agent outputs)</li>
+                        <li><strong>Audit Ledger:</strong> PostgreSQL table with strict PL/pgSQL triggers restricting updates/deletes.</li>
+                        <li><strong>Caching & Queues:</strong> Redis 7 (Used for AI response caching, rate limiting, and background task state)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>AI & ML Infrastructure</h3>
+                    <ul>
+                        <li><strong>Primary LLM Engine:</strong> Ollama (Running locally to ensure sensitive government data never leaves the premise)</li>
+                        <li><strong>Primary Model:</strong> Meta Llama 3.1 8B Instruct</li>
+                        <li><strong>Vision/OCR Model:</strong> LLaVA (Large Language and Vision Assistant) via Ollama</li>
+                        <li><strong>Cloud Fallback:</strong> Google Gemini API (gemini-1.5-pro/flash) for overflow or when local compute is constrained</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Integrations & APIs Used</h3>
+                <ul>
+                    <li><strong>OpenClaw Gateway:</strong> A custom asynchronous gateway integrating Telegram Bot API and WhatsApp Business API via webhooks.</li>
+                    <li><strong>GeM API Sandbox (Mocked):</strong> Emulates external API calls to the official GeM catalog for fair price referencing.</li>
+                    <li><strong>Docker & Docker Compose:</strong> The entire stack is orchestrated across 5 containers (FastAPI, Next.js, Postgres, Redis, Ollama).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. UI/UX BREAKDOWN -->
+        <section id="ui-ux">
+            <h2>3. UI/UX Breakdown (Screen by Screen)</h2>
+            <p>The interface is designed to exude a premium, Apple-inspired aesthetic while displaying dense, complex data. It utilizes deep blues (Slate/Navy), bright neon accents (Blue/Teal/Emerald), and extensive blurring effects.</p>
+
+            <div class="card">
+                <h3>1. Global Layout & Navigation</h3>
+                <p><strong>Structure:</strong> A persistent left-sidebar with iconography and a top header containing global search, user profile, and active alerts.</p>
+                <p><strong>Global Drag & Drop:</strong> A full-screen overlay component initialized via React Context. Dragging a PDF anywhere triggers a glassmorphic blurred backdrop with a glowing border and a pulsing "Drop to Process" indicator.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Main Dashboard (<code>/</code>)</h3>
+                <ul>
+                    <li><strong>Hero Section:</strong> High-level metrics — Total Tenders, Active Bids, System Health, and AI Compute Load.</li>
+                    <li><strong>Live Agent Feed:</strong> A scrolling ticker showing real-time agent activities (e.g., "The Watchdog: Monitoring RA for Tender X").</li>
+                    <li><strong>Quick Actions:</strong> Large, interactive tiles to initiate "Draft Tender" or "Scan Vendor".</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3. Agent Control Center (<code>/agents</code>)</h3>
+                <p><strong>Layout:</strong> A responsive grid of 8 cards, each representing an AI Agent.</p>
+                <p><strong>Interactions:</strong> Each card displays a status ring (Idle, Processing, Offline), the agent's alias (e.g., "The CA"), and a micro-chart showing its recent execution speed. Hovering applies a subtle scale-up and border glow.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Manual Review Queue (<code>/review</code>)</h3>
+                <p><strong>Layout:</strong> Split-panel design.</p>
+                <ul>
+                    <li><strong>Left Panel (Queue):</strong> A scrollable list of flagged documents. Items have priority badges (<span class="badge critical">Critical</span>, <span class="badge high">High</span>).</li>
+                    <li><strong>Right Panel (Viewer):</strong> Displays the scanned image with pan/zoom controls. Below it, the AI's exact "Reasoning" is rendered (e.g., "Blurry GSTIN...").</li>
+                    <li><strong>Action Bar:</strong> Floating action buttons for <code>Approve</code>, <code>Reject</code>, or <code>Request Re-upload</code>.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>5. Immutable Audit Trail (<code>/audit</code>)</h3>
+                <p><strong>Layout:</strong> A terminal-like, high-density data table.</p>
+                <p><strong>Details:</strong> Displays Timestamp, Actor (Human/AI), Action, and the SHA-256 Checksum hash. Clicking a row expands it to show the JSON payload of the event.</p>
+            </div>
+            
+            <div class="card">
+                <h3>6. Premium Settings (<code>/settings</code>)</h3>
+                <p><strong>Layout:</strong> Segmented controls mimicking macOS settings.</p>
+                <p><strong>Focus:</strong> AI Endpoint configuration. Toggles between "Local Edge AI" (Ollama) and "Enterprise Cloud" (Gemini). Includes animated network ping visualizers indicating connection health to the LLM backend.</p>
+            </div>
+        </section>
+
+        <!-- 4. FEATURES -->
+        <section id="features">
+            <h2>4. Features (Micro-Level Detail)</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Internal Workings</th>
+                        <th>Edge Cases Handled</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tender Generation</strong></td>
+                        <td>Accepts brief NL input. Uses zero-shot prompting with Llama 3.1 to generate JSON containing Tech Specs, SLA, and Liquidated Damages clauses.</td>
+                        <td>Input too brief: AI injects standard GFR defaults. Unsupported category: AI rejects and asks for clarification.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fraud Detection Engine</strong></td>
+                        <td>A heuristic + AI engine. Compares array of bids. Checks for IP collisions, timestamp delta < 5s, identical pricing drops, and overlapping directorships.</td>
+                        <td>Zero bids: Halts analysis. Single bid: Flags as "Proprietary Article Concern" needing special approval.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vision/OCR Auto-Routing</strong></td>
+                        <td>Images passed to LLaVA. Prompts ask for specific fields (GSTIN, Expiry Date) and a <code>confidence_score</code> (0-100).</td>
+                        <td>Score < 60: Inserted to <code>review_queue</code> table. Extremely low resolution: Instantly rejected, notifying vendor via OpenClaw.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L1 Price Mapping Validation</strong></td>
+                        <td>During bid evaluation, the system recalculates total landed cost strictly. It prevents AI hallucination of prices by strictly adhering to DB values.</td>
+                        <td>Currency mismatches (handled via internal conversion table). Missing tax components (calculated at default 18% GST).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cryptographic Audit Log</strong></td>
+                        <td>FastAPI middleware intercepts every write. Retrieves <code>last_hash</code> from DB. Computes <code>SHA256(last_hash + current_payload)</code>.</td>
+                        <td>Concurrent writes: Database row-level locking ensures chronological sequence of hashes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. WORKFLOWS -->
+        <section id="workflows">
+            <h2>5. Workflows / Logic Flow</h2>
+            
+            <div class="card">
+                <h3>Standard Bid Evaluation Flow</h3>
+                <div class="diagram">
+[Bids Submitted via Portal]
+         │
+         ▼
+[API: POST /api/v1/bids/evaluate]
+         │
+         ├─► [Bid Evaluator Agent] ───► Generates Tech & Fin Scores
+         │
+         ├─► [Fraud Detector Agent] ──► Scans IP & Timestamps ──► Returns Risk Level
+         │
+         ├─► [Fair Price AI Agent] ───► Queries Market History ─► Returns Price Band
+         │
+         ├─► [Compliance Auditor] ────► Checks MSME Quota & GFR Rules
+         │
+         ▼
+[FastAPI Aggregator Service]
+         │
+         ├─► Enforces Hardcoded Rules (Strips hallucinated L1 data)
+         ├─► Compiles JSON Report (Structured Markdown Tables)
+         │
+         ▼
+[Audit Service] ──► Generates SHA256 Hash ──► Writes to DB
+         │
+         ▼
+[OpenClaw Gateway] ──► Dispatches WhatsApp Alert to Officer
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Telegram to System Flow</h3>
+                <p>1. Officer sends <code>/draft 50 laptops</code> on Telegram.</p>
+                <p>2. Telegram posts webhook to FastAPI <code>/api/v1/openclaw/webhook</code>.</p>
+                <p>3. Webhook handler parses command, pushes task to Redis Queue.</p>
+                <p>4. Background worker picks up task, calls <strong>Tender Drafter</strong> via Ollama API.</p>
+                <p>5. Response generated, saved to DB. OpenClaw replies to Telegram chat ID with summary and Dashboard Link.</p>
+            </div>
+        </section>
+
+        <!-- 6. COMPONENTS & MODULES -->
+        <section id="components">
+            <h2>6. Components & Modules</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>FastAPI Routers (<code>backend/api/endpoints/</code>)</h3>
+                    <ul>
+                        <li><code>tenders.py</code>: CRUD for tenders, initiates drafting.</li>
+                        <li><code>bids.py</code>: Handles bid submission and complex evaluation aggregation.</li>
+                        <li><code>documents.py</code>: OCR endpoints, file upload handling, manual review queue fetch.</li>
+                        <li><code>openclaw.py</code>: Ingestion endpoint for messaging webhooks.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Services Layer (<code>backend/services/</code>)</h3>
+                    <p>Acts as the middleman between API and Database/AI.</p>
+                    <ul>
+                        <li><code>ai_service.py</code>: Abstract factory pattern managing connections to Ollama and Gemini. Handles connection retries and fallbacks.</li>
+                        <li><code>audit_service.py</code>: The core cryptographic module for the append-only ledger.</li>
+                        <li><code>vision_service.py</code>: Specialized service for handling image buffers and parsing LLaVA output.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Frontend UI Components</h3>
+                    <ul>
+                        <li><code>Sidebar.tsx</code>: Navigation with active state highlighting.</li>
+                        <li><code>GlobalTaskRunner.tsx</code>: A hidden component that polls backend for long-running AI task status.</li>
+                        <li><code>MarkdownReport.tsx</code>: A specialized renderer that takes the raw AI Markdown output and converts it into styled HTML tables securely.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FILE STRUCTURE -->
+        <section id="file-structure">
+            <h2>7. File Structure Explanation</h2>
+            <pre>
+gem-procurement-system/
+├── docker-compose.yml       # Defines 5 containers: Web, API, DB, Cache, Ollama.
+├── README.md                # System documentation summary.
+├── backend/                 # <strong>Core Engine</strong>
+│   ├── main.py              # FastAPI initialization, CORS, Middleware.
+│   ├── config.py            # Pydantic BaseSettings for env vars.
+│   ├── database.py          # SQLAlchemy async engine & session maker.
+│   ├── db/
+│   │   └── schema.sql       # Raw SQL for tables, triggers, and indices.
+│   ├── models/              # SQLAlchemy ORM definitions (user, tender, bid, review_queue).
+│   ├── schemas/             # Pydantic models for Req/Res validation.
+│   ├── api/endpoints/       # FastAPI route controllers.
+│   ├── services/            # Business logic (AI, Audit, Vision, Webhooks).
+│   └── agents/              # <strong>The 8 Python Agent Scripts</strong>
+│       ├── base_agent.py    # Shared logic: prompt templates, retry mechanisms.
+│       ├── tender_drafter.py
+│       ├── fraud_detector.py # etc...
+├── frontend/                # <strong>Dashboard Application</strong>
+│   ├── src/app/             # Next.js App Router structure.
+│   │   ├── page.tsx         # Dashboard Home.
+│   │   ├── agents/          # Agent monitoring UI.
+│   │   ├── review/          # Manual Review Queue UI.
+│   │   └── settings/        # Premium config interface.
+│   └── src/components/      # Reusable React components.
+└── openclaw/                # <strong>Messaging Gateway</strong>
+    └── telegram_bot.py      # Standalone webhook setup/handler.
+            </pre>
+        </section>
+
+        <!-- 8. SECURITY -->
+        <section id="security">
+            <h2>8. Security Architecture</h2>
+            
+            <div class="card">
+                <h3>The Immutable Audit Trail</h3>
+                <p>To prevent retroactive tampering by malicious actors, the <code>audit_log</code> table is fortified at the database level.</p>
+                <pre><code>
+CREATE OR REPLACE FUNCTION prevent_audit_tampering()
+RETURNS trigger AS $$
+BEGIN
+    RAISE EXCEPTION 'TAMPERING DETECTED: Updates and Deletions are strictly prohibited on the audit_log table.';
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER enforce_append_only
+BEFORE UPDATE OR DELETE ON audit_log
+FOR EACH ROW EXECUTE FUNCTION prevent_audit_tampering();
+                </code></pre>
+            </div>
+
+            <div class="card">
+                <h3>Data Privacy via Local AI</h3>
+                <p>Government procurement involves highly sensitive data (vendor PAN, financials, pre-published tender details). By utilizing Ollama within the Docker network, data never traverses the public internet for inference. The Gemini API is strictly used as an opt-in fallback.</p>
+            </div>
+
+            <div class="card">
+                <h3>Authentication & Role Based Access</h3>
+                <p>System utilizes JWT (JSON Web Tokens). Endpoints are protected via FastAPI <code>Depends()</code> injecting the current user context. Roles include: <code>PROCUREMENT_OFFICER</code>, <code>APPROVING_AUTHORITY</code>, and <code>SYS_AUDITOR</code>.</p>
+            </div>
+        </section>
+
+        <!-- 9. AI & AUTOMATION -->
+        <section id="ai-automation">
+            <h2>9. AI / Automation Logic</h2>
+            <p>The system treats LLMs not as conversational bots, but as deterministic reasoning engines.</p>
+
+            <div class="card">
+                <h3>Prompt Engineering Logic</h3>
+                <p>All agents inherit from <code>base_agent.py</code>. System prompts are heavily structured to enforce JSON outputs. Example for the Compliance Auditor:</p>
+                <pre>
+SYSTEM PROMPT:
+You are the Compliance Auditor for the Government of India.
+You must analyze the provided tender parameters against GFR 2017 rules.
+Your output MUST be valid JSON matching this schema:
+{
+  "status": "PASS" | "WARN" | "FAIL",
+  "violations": ["list of violated rules"],
+  "reasoning": "Step-by-step logic citing specific GFR clauses."
+}
+Never hallucinate rules. If unsure, output WARN and request human review.
+                </pre>
+            </div>
+
+            <div class="card">
+                <h3>Explainability Constraint (Saboot Dena)</h3>
+                <p>Every single AI action generates a <code>reasoning</code> string. This is non-negotiable. If an AI agent cannot generate a reasoning string containing a citation of data or a rule, the <code>ai_service</code> rejects the output and triggers a retry.</p>
+            </div>
+        </section>
+
+        <!-- 10. DATA HANDLING -->
+        <section id="data-handling">
+            <h2>10. Data Handling & Storage</h2>
+            <ul>
+                <li><strong>Relational Data:</strong> PostgreSQL handles Users, Tenders, Bids, Vendors. Foreign keys ensure referential integrity.</li>
+                <li><strong>Unstructured Data:</strong> The results from complex AI evaluations are stored in PostgreSQL <code>JSONB</code> columns. This allows the Next.js frontend to render dynamic UI without strict schema migrations for every new AI feature.</li>
+                <li><strong>File Storage:</strong> PDFs, Scanned Images (JPEGs) are stored on the local filesystem in <code>backend/uploads/</code>, with paths saved to the database. (Production systems would map this to an S3 bucket).</li>
+            </ul>
+        </section>
+
+        <!-- 11. PERFORMANCE OPTIMIZATION -->
+        <section id="performance">
+            <h2>11. Performance Optimization</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Frontend (Next.js)</h3>
+                    <ul>
+                        <li><strong>Server-Side Rendering (SSR):</strong> Heavy dashboard stats are pre-rendered.</li>
+                        <li><strong>Debounced Inputs:</strong> Drag-and-drop file readers and search bars use strict debouncing to prevent UI thread lock.</li>
+                        <li><strong>CSS Transitions:</strong> Avoided React state-based animations in favor of native CSS transform/opacity transitions to eliminate re-render jank.</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Backend & AI Pipeline</h3>
+                    <ul>
+                        <li><strong>Background Processing:</strong> AI inference takes 2-15 seconds. Endpoints immediately return a <code>task_id</code> (202 Accepted) while FastAPI <code>BackgroundTasks</code> handle the LLM inference.</li>
+                        <li><strong>Redis Caching:</strong> Frequently accessed fair price checks and vendor reputation scores are cached in Redis for 24 hours.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. ISSUES & LIMITATIONS -->
+        <section id="issues">
+            <h2>12. Issues & Limitations</h2>
+            
+            <div class="card">
+                <h3>1. Local Compute Bottlenecks</h3>
+                <p>Running Llama 3.1 8B locally requires significant RAM (min 16GB) and ideally an Apple M-series chip or dedicated Nvidia GPU. Without hardware acceleration, inference can be prohibitively slow.</p>
+                
+                <h3>2. Hallucinations in Table Generation</h3>
+                <p>LLMs occasionally struggle with generating perfect Markdown tables, leading to character-separated rendering bugs in the UI. A strict Python sanitization layer (<code>fixer.py</code>) is implemented, but edge cases remain.</p>
+                
+                <h3>3. Vision Model Limitations</h3>
+                <p>LLaVA performs well on clean documents but struggles with handwritten cursive notes or severely misaligned photocopies, resulting in a high volume of items falling into the Manual Review Queue.</p>
+            </div>
+        </section>
+
+        <!-- 13. FUTURE IMPROVEMENTS -->
+        <section id="future">
+            <h2>13. Future Improvements & Scaling Ideas</h2>
+            
+            <div class="card">
+                <h3>Suggested Upgrades</h3>
+                <ul>
+                    <li><strong>Agentic Swarm Protocol:</strong> Allow the 8 agents to converse with each other iteratively before presenting a final output to the officer. (e.g., The Economist challenges The CA regarding a policy exception based on market conditions).</li>
+                    <li><strong>RAG (Retrieval-Augmented Generation) Integration:</strong> Ingest the entire GeM historical database and GFR rulebooks into a Vector Database (like Pinecone or Milvus) to allow the AI to cite exact historical precedents rather than relying on its base training weights.</li>
+                    <li><strong>Multilingual Support:</strong> Add automated Hindi/regional language translation for the Telegram bot interface, significantly expanding usability for state-level procurement officers.</li>
+                    <li><strong>Cloud-Native Deployment:</strong> Migrate from Docker Compose to Kubernetes (K8s) for automatic scaling of AI worker pods during peak bidding hours.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

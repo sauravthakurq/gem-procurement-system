@@ -1,0 +1,82 @@
+{
+  "tenders": [
+      {
+         "tender_no": "GEM/2026/B/000001",
+         "title": "Procurement of IT Infrastructure for MEITY",
+         "description": "Servers, storage devices and networking equipment for the Ministry of Electronics and Information Technology",
+         "ministry_name": "Ministry of Electronics and Information Technology",
+         "department_name": "Department of Electronics and IT",
+         "estimated_value": 50000000.0,
+         "status": "bidding_open"
+      },
+      {
+         "tender_no": "GEM/2026/B/000002",
+         "title": "Software Development Services for DoT",
+         "description": "Procurement of 5G analytics software testing systems for DoT",
+         "ministry_name": "Ministry of Communications",
+         "department_name": "Department of Telecommunications",
+         "estimated_value": 75000000.0,
+         "status": "evaluation"
+      },
+      {
+         "tender_no": "GEM/2026/B/000003",
+         "title": "Cyber Security Services for MHA",
+         "description": "Vulnerability assessment, penetration testing for border management systems",
+         "ministry_name": "Ministry of Home Affairs",
+         "department_name": "Department of Border Management",
+         "estimated_value": 100000000.0,
+         "status": "published"
+      },
+      {
+         "tender_no": "GEM/2026/B/000004",
+         "title": "Cloud Infrastructure Services for MoD",
+         "description": "Secure Sovereign IaaS and PaaS for armed forces data storage",
+         "ministry_name": "Ministry of Defence",
+         "department_name": "Department of Defence Production",
+         "estimated_value": 150000000.0,
+         "status": "evaluation"
+      }
+   ],
+   "vendors": [
+      {
+         "vendor_name": "Tata Consultancy Services Limited",
+         "gstin": "27AAAAA0000A1Z5",
+         "pan_number": "AACTT0001L",
+         "contact_person": "Rohan Kumar",
+         "email": "gov.sales@tcs.com",
+         "phone": "0124-4200000",
+         "address": "Plot No. 1, Sector 31, NOIDA",
+         "risk_level": "low"
+      },
+      {
+         "vendor_name": "Wipro Limited",
+         "gstin": "29AAAAA0000A2Z5",
+         "pan_number": "AAAWW0001L",
+         "contact_person": "Sachin Sharma",
+         "email": "gov.relations@wipro.com",
+         "phone": "080-45111000",
+         "address": "Electronics City, BANGALORE",
+         "risk_level": "low"
+      },
+      {
+         "vendor_name": "Larsen & Toubro Limited",
+         "gstin": "27AAAAA0000A3Z5",
+         "pan_number": "AALTL0001L",
+         "contact_person": "Karan Singh",
+         "email": "defence.proc@larsentoubro.com",
+         "phone": "022-66400000",
+         "address": "Bandra Kurla Complex, MUMBAI",
+         "risk_level": "low"
+      },
+      {
+         "vendor_name": "CyberSec Unknown Tech",
+         "gstin": "09BBBBB0000A3Z5",
+         "pan_number": "BBBCC0001L",
+         "contact_person": "Amit Varma",
+         "email": "amit_shadow@proton.me",
+         "phone": "9812345678",
+         "address": "Laxmi Nagar, Unknown Location",
+         "risk_level": "high"
+      }
+   ]
+}

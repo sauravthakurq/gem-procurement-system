@@ -1,0 +1,117 @@
+# ============================================
+# GeM Procurement System - Docker Compose
+# Full-stack orchestration: Backend + Frontend + DB + Cache + AI
+# ============================================
+
+version: "3.9"
+
+services:
+  # ---- PostgreSQL Database ----
+  postgres:
+    image: postgres:16-alpine
+    container_name: gem_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gem_procurement}
+      POSTGRES_USER: ${POSTGRES_USER:-gem_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_password_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gem_admin} -d ${POSTGRES_DB:-gem_procurement}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gem_network
+
+  # ---- Redis Cache ----
+  redis:
+    image: redis:7-alpine
+    container_name: gem_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gem_network
+
+  # ---- Ollama AI Engine ----
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gem_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          memory: 8G
+    networks:
+      - gem_network
+
+  # ---- FastAPI Backend ----
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gem_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+      - audit_logs:/app/audit_logs
+    networks:
+      - gem_network
+
+  # ---- Next.js Frontend Dashboard ----
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gem_frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - gem_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  ollama_data:
+    driver: local
+  audit_logs:
+    driver: local
+
+networks:
+  gem_network:
+    driver: bridge
+    name: gem_procurement_network
