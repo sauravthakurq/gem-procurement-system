@@ -443,7 +443,8 @@ export default function Dashboard() {
                 return (
                   <div key={index} className="fade-up" style={{
                     padding: "1rem 1.25rem", borderRadius: "14px",
-                    background: isComplete ? (agent.success ? "rgba(16, 185, 129, 0.04)" : "rgba(239, 68, 68, 0.04)") : isActive ? "linear-gradient(90deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%)" : "#fafafa",
+                    backgroundColor: isComplete ? (agent.success ? "rgba(16, 185, 129, 0.04)" : "rgba(239, 68, 68, 0.04)") : isActive ? "transparent" : "#fafafa",
+                    backgroundImage: isActive ? "linear-gradient(90deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%)" : "none",
                     backgroundSize: isActive ? "200% 100%" : "auto",
                     animation: isActive ? `shimmer 2s linear ${index * 0.05}s infinite` : `fadeUp 0.4s ease-out ${index * 0.05}s forwards`,
                     border: "1px solid", borderColor: isComplete ? (agent.success ? "rgba(16, 185, 129, 0.2)" : "rgba(239, 68, 68, 0.2)") : isActive ? "rgba(59, 130, 246, 0.3)" : "rgba(226, 232, 240, 0.6)",
@@ -605,7 +606,7 @@ export default function Dashboard() {
                 <span style={{ color: "#3b82f6" }}>[LIVE]</span> {showResults ? `Analysis of ${file?.name?.slice(0,15)}... complete` : isUploading && !showResults ? `Analyzing ${file?.name?.slice(0,15)}...` : 'Real-time 3D procurement pipeline'}
               </div>
               <div style={{ marginTop: "0.75rem", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", background: showResults ? "#10b981" : isUploading && !showResults ? "#3b82f6" : "#10b981", backgroundSize: "200% 200%", animation: "pulseGlow 2s infinite" }} />
+                <div style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: showResults ? "#10b981" : isUploading && !showResults ? "#3b82f6" : "#10b981", animation: "pulseGlow 2s infinite" }} />
                 <span style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: "0.78rem" }}>{showResults ? "Simulation Data Ready" : isUploading && !showResults ? "Inference Active..." : "System nominal. Tap to explore."}</span>
               </div>
             </div>

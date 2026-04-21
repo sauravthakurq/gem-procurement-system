@@ -4447,3 +4447,22 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-04-22 00:09:54 | INFO     | agents.base_agent:run | Agent [ra_monitor] completed in 32234ms
 2026-04-22 00:10:25 | INFO     | agents.base_agent:run | Agent [audit_engine] completed in 30221ms
 2026-04-22 01:05:41 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:04:08 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:04:08 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:04:34 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:04:34 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:04:36 | ERROR    | services.ai_service:_execute_ollama_only | Ollama execution failed: RetryError[<Future at 0x105ae4250 state=finished raised HTTPStatusError>]
+2026-04-22 02:04:36 | ERROR    | api.endpoints.chat:chat_completion | Chat error: Ollama Local backend unavailable: RetryError[<Future at 0x105ae4250 state=finished raised HTTPStatusError>]
+2026-04-22 02:04:38 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:04:38 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:04:39 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:04:46 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:05:05 | INFO     | api.endpoints.stream:event_generator | Extracted 5343 chars
+2026-04-22 02:05:05 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:05:47 | INFO     | agents.base_agent:run | Agent [vendor_scanner] completed in 42433ms
+2026-04-22 02:06:22 | INFO     | agents.base_agent:run | Agent [compliance_auditor] completed in 33845ms
+2026-04-22 02:06:57 | INFO     | agents.base_agent:run | Agent [fraud_detector] completed in 34980ms
+2026-04-22 02:07:31 | INFO     | agents.base_agent:run | Agent [fair_price_ai] completed in 33297ms
+2026-04-22 02:08:08 | INFO     | agents.base_agent:run | Agent [bid_evaluator] completed in 36171ms
+2026-04-22 02:08:34 | INFO     | agents.base_agent:run | Agent [ra_monitor] completed in 25991ms
+2026-04-22 02:09:03 | INFO     | agents.base_agent:run | Agent [audit_engine] completed in 28102ms
