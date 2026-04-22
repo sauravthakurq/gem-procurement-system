@@ -4466,3 +4466,45 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-04-22 02:08:08 | INFO     | agents.base_agent:run | Agent [bid_evaluator] completed in 36171ms
 2026-04-22 02:08:34 | INFO     | agents.base_agent:run | Agent [ra_monitor] completed in 25991ms
 2026-04-22 02:09:03 | INFO     | agents.base_agent:run | Agent [audit_engine] completed in 28102ms
+2026-04-22 02:22:44 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:22:44 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:23:08 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:23:08 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:23:09 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:23:28 | INFO     | api.endpoints.stream:event_generator | Extracted 5404 chars
+2026-04-22 02:23:28 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:24:14 | INFO     | api.endpoints.stream:event_generator | Extracted 5404 chars
+2026-04-22 02:24:14 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:24:29 | INFO     | api.endpoints.stream:event_generator | Extracted 5404 chars
+2026-04-22 02:24:30 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:25:56 | INFO     | api.endpoints.stream:event_generator | Extracted 5404 chars
+2026-04-22 02:25:56 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:26:12 | INFO     | agents.base_agent:run | Agent [vendor_scanner] completed in 117991ms
+2026-04-22 02:26:21 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:27:39 | INFO     | agents.base_agent:run | Agent [compliance_auditor] completed in 86349ms
+2026-04-22 02:28:33 | ERROR    | services.ai_service:_execute_ollama_only | Ollama execution failed: RetryError[<Future at 0x10a036850 state=finished raised ReadTimeout>]
+2026-04-22 02:28:33 | ERROR    | agents.base_agent:run | Agent [vendor_scanner] AI SERVICE UNAVAILABLE: Ollama Local backend unavailable: RetryError[<Future at 0x10a036850 state=finished raised ReadTimeout>]
+2026-04-22 02:28:33 | ERROR    | api.endpoints.stream:event_generator | Vendor Scanner failed: Agent [vendor_scanner] AI service unavailable: Ollama Local backend unavailable: RetryError[<Future at 0x10a036850 state=finished raised ReadTimeout>]
+2026-04-22 02:29:35 | INFO     | agents.base_agent:run | Agent [fraud_detector] completed in 115599ms
+2026-04-22 02:30:08 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:30:08 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 02:30:23 | INFO     | agents.base_agent:run | Agent [fair_price_ai] completed in 47179ms
+2026-04-22 02:30:35 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 02:32:02 | INFO     | agents.base_agent:run | Agent [bid_evaluator] completed in 98753ms
+2026-04-22 03:27:52 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 03:29:09 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 03:29:09 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 03:29:16 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 03:51:19 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 03:51:19 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 03:51:28 | INFO     | services.ai_service:set_llm_override | AI Service configuration updated to use ollama
+2026-04-22 03:51:52 | INFO     | api.endpoints.stream:event_generator | Extracted 5404 chars
+2026-04-22 03:51:52 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b
+2026-04-22 03:53:02 | INFO     | agents.base_agent:run | Agent [vendor_scanner] completed in 70176ms
+2026-04-22 03:53:43 | INFO     | agents.base_agent:run | Agent [compliance_auditor] completed in 40737ms
+2026-04-22 03:54:37 | INFO     | agents.base_agent:run | Agent [fraud_detector] completed in 53468ms
+2026-04-22 03:55:54 | INFO     | agents.base_agent:run | Agent [fair_price_ai] completed in 76607ms
+2026-04-22 03:56:44 | INFO     | agents.base_agent:run | Agent [bid_evaluator] completed in 48763ms
+2026-04-22 03:57:16 | INFO     | agents.base_agent:run | Agent [ra_monitor] completed in 31278ms
+2026-04-22 03:57:45 | INFO     | agents.base_agent:run | Agent [audit_engine] completed in 28452ms
+2026-04-22 04:01:51 | INFO     | services.ai_service:__init__ | AI Service initialized: 1 Groq keys, model=llama-3.1-8b-instant, fallback=Ollama/llama3.1:8b

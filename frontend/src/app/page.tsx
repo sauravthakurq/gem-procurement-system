@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import { useTaskStore } from '@/store/useTaskStore';
 import { saveFileToDB } from '@/utils/indexedDb';
 import TenderDocument from '@/components/TenderDocument';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const API_BASE = "http://localhost:8000/api/v1";
 
@@ -290,6 +292,64 @@ export default function Dashboard() {
     setIsChatLoading(false);
   };
 
+  const handleDownloadPDF = async () => {
+    const element = document.getElementById('tender-document-to-download');
+    if (!element) return;
+
+    const originalStyle = element.style.cssText;
+    
+    try {
+      element.style.width = '794px';
+      element.style.maxWidth = '794px';
+      element.style.padding = '40px';
+      
+      const canvas = await html2canvas(element, {
+        scale: 4,
+        useCORS: true,
+        logging: false,
+        backgroundColor: "#ffffff",
+        windowWidth: 794,
+      });
+      
+      element.style.cssText = originalStyle;
+
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+        compress: true
+      });
+
+      const pageWidth = 210;
+      const pageHeight = 297;
+      const imgWidth = pageWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save(`GeM_Tender_Official_${Date.now()}.pdf`);
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+      element.style.cssText = originalStyle;
+    }
+  };
+
+  const handlePrintDocument = () => {
+    window.print();
+  };
+
   // Build results summary from real data
   const agentsData = apiResult?.agents_analysis || {};
   const agentKeys = ["vendor_scanner", "bid_evaluator", "fraud_detector", "fair_price_ai", "compliance_auditor", "ra_monitor", "audit_engine"];
@@ -308,6 +368,7 @@ export default function Dashboard() {
         @keyframes scaleUpGlow { from { transform: scale(0.95); box-shadow: 0 0 0 rgba(255,255,255,0); } to { transform: scale(1.02); box-shadow: 0 0 40px rgba(255,255,255,0.15); } }
         @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
         @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+        .agent-shimmer { background-image: linear-gradient(90deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%); background-size: 200% 100%; }
       `}} />
 
       {/* Global Drag Overlay */}
@@ -441,18 +502,16 @@ export default function Dashboard() {
                 const isComplete = agent.done;
                 const isActive = index === loadingStep && !agent.done;
                 return (
-                  <div key={index} className="fade-up" style={{
+                  <div key={index} className={`fade-up${isActive ? " agent-shimmer" : ""}`} style={{
                     padding: "1rem 1.25rem", borderRadius: "14px",
                     backgroundColor: isComplete ? (agent.success ? "rgba(16, 185, 129, 0.04)" : "rgba(239, 68, 68, 0.04)") : isActive ? "transparent" : "#fafafa",
-                    backgroundImage: isActive ? "linear-gradient(90deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%)" : "none",
-                    backgroundSize: isActive ? "200% 100%" : "auto",
                     animation: isActive ? `shimmer 2s linear ${index * 0.05}s infinite` : `fadeUp 0.4s ease-out ${index * 0.05}s forwards`,
                     border: "1px solid", borderColor: isComplete ? (agent.success ? "rgba(16, 185, 129, 0.2)" : "rgba(239, 68, 68, 0.2)") : isActive ? "rgba(59, 130, 246, 0.3)" : "rgba(226, 232, 240, 0.6)",
                     boxShadow: isActive ? "0 4px 12px rgba(59, 130, 246, 0.08)" : "none",
                     display: "flex", alignItems: "center", justifyContent: "space-between",
                     opacity: !isComplete && !isActive ? 0.5 : 1,
                     transform: isActive ? "scale(1.02)" : "scale(1)",
-                    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+                    transition: "opacity 0.3s, transform 0.3s, border-color 0.3s, box-shadow 0.3s, background-color 0.3s"
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "1rem", flex: 1 }}>
                       {isComplete ? (agent.success ? <CheckCircle2 size={20} color="#10b981" /> : <AlertTriangle size={20} color="#ef4444" />) : isActive ? <Loader2 size={20} color="#3b82f6" className="lucide-spin" /> : <div style={{ width: "20px", height: "20px", borderRadius: "50%", border: "2px solid #cbd5e1" }} />}
@@ -619,7 +678,7 @@ export default function Dashboard() {
       {/* DRAFT TENDER MODAL */}
       {showDraftModal && (
         <div style={{ position: "fixed", top: 0, left: 0, width: "100%", height: "100%", background: "rgba(0,0,0,0.6)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, padding: draftDone ? "0" : "2rem" }}>
-          <div className="fade-up" style={{ background: draftDone ? "#e8ecf1" : "white", padding: "0", borderRadius: draftDone ? "0" : "24px", width: draftDone ? "100%" : "90%", maxWidth: draftDone ? "100%" : "700px", height: draftDone ? "100%" : "auto", maxHeight: draftDone ? "100%" : "95vh", boxShadow: draftDone ? "none" : "0 25px 50px -12px rgba(0,0,0,0.5)", border: draftDone ? "none" : "1px solid rgba(255,255,255,0.2)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+          <div className="fade-up" style={{ background: "#ffffff", padding: "0", borderRadius: draftDone ? "0" : "24px", width: draftDone ? "100%" : "90%", maxWidth: draftDone ? "100%" : "700px", height: draftDone ? "100%" : "auto", maxHeight: draftDone ? "100%" : "95vh", boxShadow: draftDone ? "none" : "0 25px 50px -12px rgba(0,0,0,0.5)", border: draftDone ? "none" : "1px solid rgba(255,255,255,0.2)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
             
             {!draftDone ? (
               <div style={{ padding: "2.5rem" }}>
@@ -669,15 +728,24 @@ export default function Dashboard() {
                      <button onClick={() => { setDraftDone(false); setDrafting(false); }} style={{ padding: "0.6rem 1.25rem", background: "#f1f5f9", color: "#475569", borderRadius: "8px", fontWeight: 600, border: "1px solid #e2e8f0", cursor: "pointer", fontSize: "0.85rem" }}>
                        ← Edit Requirements
                      </button>
-                     <button style={{ padding: "0.6rem 1.25rem", background: "#111827", color: "white", borderRadius: "8px", fontWeight: 600, border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem" }}>
-                       <FileText size={16} /> Download PDF
-                     </button>
+                      <button 
+                        onClick={handlePrintDocument}
+                        style={{ padding: "0.6rem 1.25rem", background: "#f1f5f9", color: "#475569", borderRadius: "8px", fontWeight: 600, border: "1px solid #e2e8f0", cursor: "pointer", display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem" }}
+                      >
+                        <Bot size={16} /> Print / Save PDF
+                      </button>
+                      <button 
+                        onClick={handleDownloadPDF}
+                        style={{ padding: "0.6rem 1.25rem", background: "#111827", color: "white", borderRadius: "8px", fontWeight: 600, border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem" }}
+                      >
+                        <FileText size={16} /> Direct Download
+                      </button>
                      <button onClick={() => { setShowDraftModal(false); setDraftDone(false); setDraftInput(""); }} style={{ padding: "0.6rem 1.25rem", background: "transparent", border: "1px solid #e2e8f0", borderRadius: "8px", color: "#64748b", fontWeight: 600, cursor: "pointer", fontSize: "0.85rem" }}>✕ Close</button>
                    </div>
                 </div>
 
                 {/* Document Viewer Area */}
-                <div style={{ flex: 1, overflowY: "auto", padding: "3rem", display: "flex", justifyContent: "center" }}>
+                <div style={{ flex: 1, overflowY: "auto", padding: "2.5rem 1.5rem", display: "flex", justifyContent: "center", background: "#ffffff" }}>
                   <TenderDocument userInput={draftInput} />
                 </div>
               </div>

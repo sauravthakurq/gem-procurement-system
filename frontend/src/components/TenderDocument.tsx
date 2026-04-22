@@ -5,10 +5,10 @@ const docStyles = {
   page: {
     background: "#fff",
     width: "100%",
-    maxWidth: "900px",
+    maxWidth: "860px",
     margin: "0 auto",
-    padding: "3.5rem 4rem",
-    boxShadow: "0 20px 60px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06)",
+    padding: "3rem 3.5rem",
+    boxShadow: "none",
     fontFamily: "'Times New Roman', 'Georgia', serif",
     color: "#111",
     lineHeight: "1.75",
@@ -100,7 +100,27 @@ export default function TenderDocument({ userInput }: TenderDocumentProps) {
   const shortDesc = briefDesc.length > 120 ? briefDesc.substring(0, 120) + "..." : briefDesc;
 
   return (
-    <div style={docStyles.page}>
+    <div id="tender-document-to-download" style={docStyles.page}>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media print {
+          body * { visibility: hidden !important; }
+          #tender-document-to-download, #tender-document-to-download * { visibility: visible !important; }
+          #tender-document-to-download {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 210mm !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 20mm !important;
+            box-shadow: none !important;
+            background: white !important;
+            z-index: 9999999 !important;
+            visibility: visible !important;
+          }
+          .no-print { display: none !important; }
+        }
+      `}} />
       {/* Watermark */}
       <div style={{
         position: "absolute", top: "50%", left: "50%",
@@ -114,7 +134,9 @@ export default function TenderDocument({ userInput }: TenderDocumentProps) {
 
       {/* Header */}
       <div style={docStyles.header}>
-        <div style={{ fontSize: "2rem", marginBottom: "8px", lineHeight: 1 }}>☸</div>
+        <div style={{ marginBottom: "12px" }}>
+          <img src="/ashoka.png" alt="Ashoka Emblem" style={{ height: "80px", width: "auto", display: "block", margin: "0 auto" }} />
+        </div>
         <h1 style={docStyles.govTitle}>भारत सरकार / Government of India</h1>
         <h2 style={docStyles.ministry}>Ministry of Commerce &amp; Industry</h2>
         <p style={docStyles.dept}>Department of Commerce — Directorate General of Supplies &amp; Disposals (DGS&amp;D)</p>
