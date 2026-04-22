@@ -1,18 +1,25 @@
 <div align="center">
   
   <br />
-  <img src="frontend/public/ashoka.png" width="60" alt="Emblem of India" />
+  <img src="frontend/public/ashoka.png" width="70" alt="Emblem of India" />
   <br />
 
   <h1>GeM AI</h1>
   <p><strong>The Intelligence Engine for Government e-Marketplace (GeM)</strong></p>
 
   <p>
-    <a href="#-deploy"><img src="https://img.shields.io/badge/Deploy-Production_Ready-black?style=for-the-badge&logo=vercel" alt="Deploy" /></a>
+    <a href="#-deployment--setup"><img src="https://img.shields.io/badge/Deploy-Production_Ready-black?style=for-the-badge&logo=vercel" alt="Deploy" /></a>
     <a href="#-architecture"><img src="https://img.shields.io/badge/Stack-Next.js_%7C_FastAPI_%7C_PostgreSQL-000000?style=for-the-badge&logo=next.js" alt="Tech Stack" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" /></a>
   </p>
 
+  <br />
+
+  <a href="https://gem-ai-agent.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_Access_Live_Platform-gem--ai--agent.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Platform Demo" />
+  </a>
+
+  <br />
   <br />
 
   <p>
@@ -24,7 +31,7 @@
   <br />
 
   <a href="#-core-capabilities"><strong>Explore Features</strong></a> ·
-  <a href="#-openclaw-gateway"><strong>OpenClaw System</strong></a> ·
+  <a href="#-openclaw-gateway-integration"><strong>OpenClaw System</strong></a> ·
   <a href="#-the-ai-workforce"><strong>Meet the Agents</strong></a> ·
   <a href="#-deployment--setup"><strong>Deploy Locally</strong></a>
 
@@ -33,13 +40,17 @@
   <hr />
 </div>
 
-![GeM AI Overview](frontend/public/1.png)
-![Demo 1](frontend/public/1st%20.gif)
-![Demo 2](frontend/public/2nd%20.gif)
+<div align="center">
+  <img src="frontend/public/1.png" alt="GeM AI Overview" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="frontend/public/1st%20.gif" alt="Demo 1" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="frontend/public/2nd%20.gif" alt="Demo 2" width="100%" style="border-radius: 12px;" />
+</div>
+
+<br />
 
 ## ✦ Vision
 
-We are redefining government procurement. **GeM AI** replaces bureaucratic friction with algorithmic precision. By leveraging localized Large Language Models (LLMs) and deterministic business logic, we've built a system that drafts tenders, evaluates bids, and detects fraud in milliseconds—while ensuring absolute compliance and cryptographic accountability.
+We are redefining government procurement for the modern era. **GeM AI** replaces bureaucratic friction with algorithmic precision. By leveraging localized Large Language Models (LLMs) and deterministic business logic, we've built a system that drafts tenders, evaluates bids, and detects fraud in milliseconds—while ensuring absolute compliance and cryptographic accountability for Indian Government departments.
 
 ---
 
@@ -88,7 +99,13 @@ graph TB
     end
 ```
 
-![Core Capabilities](frontend/public/2.5.png)
+<br />
+
+<div align="center">
+  <img src="frontend/public/2.5.png" alt="Core Capabilities" width="100%" style="border-radius: 12px;" />
+</div>
+
+<br />
 
 ## ✦ Core Capabilities
 
@@ -119,7 +136,7 @@ graph TB
 
 ## ✦ OpenClaw Gateway Integration
 
-As part of the initiative to modernize exactly how the <strong>Government e-Marketplace (GeM)</strong> operates, GeM AI introduces **OpenClaw**, an advanced multi-channel API gateway designed for ultimate accessibility and ease of use. It bridges the gap between field-level officers and the backend intelligence engine using familiar messaging apps.
+As part of the initiative to modernize exactly how the <strong>Government e-Marketplace (GeM)</strong> operates, GeM AI introduces **OpenClaw**, an advanced multi-channel API gateway designed for ultimate accessibility. It bridges the gap between field-level officers and the backend intelligence engine using familiar messaging apps.
 
 Instead of navigating complex web dashboards, procurement officers can act immediately using asynchronous messaging, fully compliant with Indian government data safety protocols.
 
@@ -132,11 +149,15 @@ Instead of navigating complex web dashboards, procurement officers can act immed
 
 ---
 
-![AI Workforce](frontend/public/2.png)
+<div align="center">
+  <img src="frontend/public/2.png" alt="AI Workforce" width="100%" style="border-radius: 12px;" />
+</div>
+
+<br />
 
 ## ✦ The AI Workforce
 
-GeM AI deploys 8 highly specialized, autonomous agents that handle discrete procurement workflows. 
+GeM AI deploys 8 highly specialized, autonomous agents that handle discrete procurement workflows, mapped directly to Indian Government compliance requirements.
 
 | Agent | Alias | Function |
 | :--- | :--- | :--- |
@@ -151,9 +172,15 @@ GeM AI deploys 8 highly specialized, autonomous agents that handle discrete proc
 
 > **Explainability Guarantee**: Every agent returns a deterministic `"reasoning"` payload citing exact rules, clauses, or mathematical deductions for its output.
 
-![Deployment 1](frontend/public/3.png)
-![Deployment 2](frontend/public/4.png)
-![Deployment 3](frontend/public/5.png)
+---
+
+<div align="center">
+  <img src="frontend/public/3.png" alt="Deployment Step 1" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="frontend/public/4.png" alt="Deployment Step 2" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="frontend/public/5.png" alt="Deployment Step 3" width="100%" style="border-radius: 12px;" />
+</div>
+
+<br />
 
 ## ✦ Deployment & Setup
 
